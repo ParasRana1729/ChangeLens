@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         node: [22, 24, 26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -21,9 +21,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: ./.github/actions/verify-node
         with:
           node-version: ${{ matrix.node }}
-          package-manager-cache: false
-      - run: npm test
-      - run: npm run verify:package
+
+  verify-macos:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Reuse one hosted ARM runner for all three versions to reduce demand on the macOS queue.
+      - name: Verify Node.js 22
+        uses: ./.github/actions/verify-node
+        with:
+          node-version: '22'
+      - name: Verify Node.js 24
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/verify-node
+        with:
+          node-version: '24'
+      - name: Verify Node.js 26
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/verify-node
+        with:
+          node-version: '26'

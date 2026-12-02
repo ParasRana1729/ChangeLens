@@ -1,56 +1,78 @@
 # ChangeLens
 
-ChangeLens recommends which npm workspace test suites to run for a committed Git change and shows the shortest dependency paths behind the plan. It writes a JSON result and a self-contained HTML report.
+**See which test suites a Git change affects.** ChangeLens recommends npm workspace tests and explains why each suite is in the plan. Read the result in your terminal, open the interactive report offline, or use the JSON output in your own tooling.
 
-## Analyze a change
+[Download v0.1.0](https://github.com/ParasRana1729/ChangeLens/releases/tag/v0.1.0) · [Try the demo](#try-the-demo) · [See the release evidence](RELEASE-EVIDENCE.md)
 
-Use Node.js 22.18 or later and Git. For production use, choose a supported Node.js LTS release. From the root of the npm workspace you want to analyze, run the CLI with the path to this project. [Node.js release schedule](https://nodejs.org/en/about/previous-releases)
+![A change to packages/shared/src/types.ts selects shared, api, and ui. The file belongs to shared, both api and ui depend on shared, and docs-site stays outside the plan.](docs/media/shared-impact-diagram.png)
+
+## Try the demo
+
+Use Node.js 22.18 or later and Git. The demo creates three Git comparisons in a disposable four-package workspace. It needs no project dependencies.
 
 ```sh
-node /path/to/ChangeLens/bin/changelens.mjs analyze --base main --head HEAD --out ./impact
+git clone https://github.com/ParasRana1729/ChangeLens.git
+cd ChangeLens
+npm run demo
 ```
 
-To make `changelens` available on your PATH, run `npm install --global .` from the ChangeLens project. Then run this from the workspace you want to analyze.
+Open `impact/demo/shared-edit/report.html` in your browser. Select `api` in the dependency tree to see why it was selected and copy its test command. Use **Clear package focus** to see all the explanations again.
+
+<details>
+<summary>Watch the report walkthrough</summary>
+
+![Screen recording of selecting api, clearing package focus, and selecting ui in the offline ChangeLens report.](docs/media/report-walkthrough.gif)
+
+[View a still image of the report](docs/media/shared-impact.png)
+
+</details>
+
+| Example | Expected recommendation | Generated report |
+| --- | --- | --- |
+| Edit the UI button | Run `ui`. | `impact/demo/ui-only/report.html` |
+| Edit the shared type | Run `api`, `shared`, and `ui`. | `impact/demo/shared-edit/report.html` |
+| Edit the UI button and root TypeScript config | Run the full suite with `npm test`. | `impact/demo/full-suite/report.html` |
+
+[See how the fallback report explains the `tsconfig.json` change](docs/media/full-suite-fallback.png).
+
+## Use it in your workspace
+
+Install the released tarball and check the installed version.
+
+```sh
+npm install --global https://github.com/ParasRana1729/ChangeLens/releases/download/v0.1.0/changelens-0.1.0.tgz
+changelens --version
+```
+
+From the root of the workspace you want to analyze, compare your committed change against a base branch, tag, or commit.
 
 ```sh
 changelens analyze --base main --head HEAD --out ./impact
 ```
 
-To install a release tarball, run `npm install --global ./changelens-0.1.0.tgz`. Use `changelens --version` to confirm which build is on your PATH.
+`--base` is required. `--head` defaults to `HEAD` and `--out` defaults to `./impact`. ChangeLens compares the resolved head with its merge base and reports when local edits are excluded. If a shallow clone lacks the necessary history, fetch the base and its ancestry before retrying.
 
-Specify `--base` for every analysis. `--head` defaults to `HEAD` and `--out` defaults to `./impact`. Commit the changes you want included. ChangeLens compares the resolved head to its merge base and reports when local edits are excluded. Run the recommended commands from the workspace root at the analyzed commit.
+- **`report.html`** shows the overall plan, per-file routes, suite explanations, and copyable commands. Open it directly from disk.
+- **`report.json`** uses schema version `1` and records immutable commit IDs, changed paths and statuses, selected packages, evidence, fallback reasons, and commands. Its outcome is `narrowed`, `full`, or `no-changes`.
 
-Open `impact/report.html` directly in a browser. Choose a changed file to highlight its package and the packages that depend on it. Select a suite to read its dependency path, or use its copy button to copy the test command. The test plan above the graph applies to the entire comparison.
+Run the recommended test commands at the analyzed head. An unchanged snapshot requires no tests. Full-suite recommendations use the root `npm test` command. Invalid comparisons and failed writes exit with an error.
 
 ## Supported workspaces
 
-Use one root npm workspace with `packages/*`, unique package names, a root `test` script that runs the full suite, and a `test` script in each supported package. Additions and edits under each package's `src/` and `test/` directories are eligible for a package-level plan. Declare every cross-package dependency used by code or tests in the consuming manifest. The analyzer reads `dependencies`, `devDependencies`, `peerDependencies`, and `optionalDependencies` from the committed head.
+Use an npm workspace with `"workspaces": ["packages/*"]`, unique package names, a root `test` script that runs the full suite, and a `test` script in each package. Package-level selection applies to additions and modifications in each package’s `src/` and `test/` directories. Declare all cross-package dependencies used by code or tests in the consuming package’s manifest.
 
-Deletions, renames, manifest or configuration changes, and files outside the eligible trees trigger a full-suite recommendation. ChangeLens also recommends the full suite if it finds an unsupported workspace layout and a root test script. The report identifies the paths and reasons. Invalid comparisons, ambiguous merge bases, and failed writes exit with an error. For a shallow clone with missing history, fetch the base and enough ancestry to resolve the merge base before retrying. The analyzer reads Git objects and displays test commands for you to run.
+ChangeLens reads Git objects and declarations in `dependencies`, `devDependencies`, `peerDependencies`, and `optionalDependencies` from the committed head. Deletions, renames, manifest or configuration changes, changes outside the eligible trees, and unsupported workspace layouts can trigger a full-suite recommendation. The report explains the reason for each fallback.
 
-The machine-readable `report.json` uses schema version 1. It includes immutable commit IDs, changes with Git statuses, package and dependency records, selected packages, each changed file's shortest chain to each affected suite, fallback reasons, and executable command strings. It uses `narrowed`, `full`, and `no-changes` as outcome values. A `full` result supplies the root `npm test` command.
+## Verification
 
-## Fixture and evaluation
+The release passed the test suite and package-install checks on Windows, macOS, and Linux. The real-workspace pilot ran the recommended and full suites at the same three commits. Both runs passed at every tested head. [Hosted checks](https://github.com/ParasRana1729/ChangeLens/actions/runs/46844150717) · [Workspace pilot](docs/WORKSPACE-PILOT.md)
 
-The [shared-edit example](examples/shared-edit.md) shows the explanation for the four-package fixture. Run the automated checks from the ChangeLens project.
+Run the checks from a ChangeLens checkout.
 
 ```sh
 npm test
 npm run verify:package
 npm run evaluate
-npm run demo
 ```
 
-The tests build temporary Git histories from the fixture. Package verification installs a tarball offline and runs the installed command against a committed change. The evaluation exercises seeded failures and measures the UI-only comparison over five runs. The demo writes three reports under `impact/demo` for a UI edit, a shared type edit, and an edit that requires the full suite. Pass a different destination with `npm run demo -- ./another-directory`. [Release evidence](RELEASE-EVIDENCE.md)
-
-## Usability study
-
-Prepare the offline report, record one timed attempt per developer, and review the gate from the project directory.
-
-```sh
-npm run study -- prepare
-npm run study -- session
-npm run study -- status
-```
-
-Run `session` once with each of the three developers. The facilitator guide includes the prompt, rubric, and instructions for recording misunderstood paths and labels. [Facilitator guide](docs/USABILITY-STUDY.md)
+[Release evidence](RELEASE-EVIDENCE.md) · [Usability study guide](docs/USABILITY-STUDY.md) · [Product requirements](ChangeLens-PRD.md)

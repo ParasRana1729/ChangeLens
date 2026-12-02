@@ -62,7 +62,9 @@ The new Git regression covers histories with multiple equally valid merge bases.
 
 Chromium verified that activating “Clear package focus” via Enter restores all explanations and returns keyboard focus to the `api` suite selector. The earlier pinned reports preserve the model study evidence. [Release-candidate study report](impact/usability-release-candidate/report.html)
 
-All nine GitHub Actions jobs passed the acceptance suite and package smoke test on commit `6450bbdae57cbe26f0da8e5d82f1e8200e7ac5f0`, covering Windows, macOS, and Linux across Node.js 22, 24, and 26. Wider rollout also needs checks against a real workspace that meets the supported contract, with full and recommended suites run at the same heads. The PRD’s human usability study remains pending. [Hosted verification run](https://github.com/ParasRana1729/ChangeLens/actions/runs/46830526025)
+All nine GitHub Actions jobs passed the acceptance suite and package smoke test on commit `6450bbdae57cbe26f0da8e5d82f1e8200e7ac5f0`, covering Windows, macOS, and Linux across Node.js 22, 24, and 26. The PRD’s human usability study remains pending. [Hosted verification run](https://github.com/ParasRana1729/ChangeLens/actions/runs/46830526025)
+
+The real-workspace pilot ran the recommended and full suites at three pinned heads of `b1ff/atlassian-dc-mcp`. Both runs passed at each head. ChangeLens selected one package for each of two package-local edits and all four packages for an edit to their shared dependency. A tooling change triggered full-suite fallback. [Workspace pilot](docs/WORKSPACE-PILOT.md)
 
 ### Public repository compatibility check
 

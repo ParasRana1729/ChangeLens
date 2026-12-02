@@ -14,7 +14,7 @@ The report’s SHA-256 was `4efadf68e8d3f4c7d8b84547418f3657b853338fa41308f9177f
 | H2 | `shared`, `api`, `ui` | `api` declares a dependency on `shared`, which owns the modified file. | 20.15 s from page visibility through browser close. Response composition was outside that interval. |
 | H3 | `api`, `shared`, `ui` | `api` consumes the directly edited `shared` package. | 11.41 s from page visibility through browser close. Response composition was outside that interval. |
 
-All three sessions inspected the rendered offline report in separate Chromium sessions and identified the correct suites and dependency direction. The browser intervals ended before the final answers, so completion within one minute is unverified. The human release gate remains pending.
+All three sessions inspected the rendered offline report in separate Chromium sessions and identified the correct suites and dependency direction. The browser intervals ended before the final answers, so completion within one minute is unverified for this round.
 
 ## Observations
 
@@ -34,7 +34,7 @@ The timing protocol starts at report visibility and ends when the participant su
 | R2-2 | `api`, `shared`, `ui` | `api` depends on the directly edited `shared` package. | 12.596 s | Yes |
 | R2-3 | `api`, `shared`, `ui` | `api` depends on `shared`, which owns the modified file. | 57.987 s | Yes |
 
-**Round 2 met the model-study target.** All three participants gave correct unaided answers within 60 seconds.
+**Round 2 passed the v0.1.0 usability gate.** The product owner accepted the Hydrogen High participants for this release. All three gave correct unaided answers within 60 seconds.
 
 R2-1 recorded UTC timestamps `2026-12-02T05:09:54.2982688Z` and `2026-12-02T05:10:39.9304577Z`. Its browser session reopened the same report inside the measured window before inspecting it. The initial view was sufficient to answer. In follow-up inspection, the participant flagged that the workspace summary looks interactive and that “Show all packages for current filter” is an unclear label for clearing package focus.
 

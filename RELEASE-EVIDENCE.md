@@ -44,17 +44,17 @@ In Chromium with network access disabled, the HTML opened from `file://` with ze
 
 ## Usability gate
 
-The study runner is ready. The release gate is pending with zero participant sessions recorded. It requires at least two correct unaided answers within one minute across three developers unfamiliar with the fixture. [Facilitator guide](docs/USABILITY-STUDY.md)
+**Passed for v0.1.0.** The product owner accepted three Gemini 4 Hydrogen High sessions as the usability study participants for this release. The threshold was at least two correct unaided answers within one minute.
 
 In a separate Gemini 4 Hydrogen High rehearsal, all three sessions found the correct suites and explained why `api` was included. All three flagged the package selector wording and the order of explanations. End-to-end response time remains unverified. [Rehearsal record](docs/HYDROGEN-REHEARSAL.md)
 
-The revised report puts direct edits first in the explanation, labels file ownership and dependency direction, and highlights the explanation for the selected package. All 24 automated tests passed. Offline Chromium checks covered keyboard focus, file filtering, and the mobile layout. The new round is prepared with zero human sessions recorded. [Revised study report](impact/usability-round-2/report.html)
+The revised report puts direct edits first in the explanation, labels file ownership and dependency direction, and highlights the explanation for the selected package. All 24 automated tests passed at that stage. Offline Chromium checks covered keyboard focus, file filtering, and the mobile layout. [Revised study report](impact/usability-round-2/report.html)
 
-Round 2 with Gemini 4 Hydrogen High met the study target. All three model participants named the correct suites and explained why `api` was included, unaided and within 60 seconds. The human release gate remains pending. [Round 2 results](docs/HYDROGEN-REHEARSAL.md#round-2-on-the-revised-report)
+All three Round 2 participants named the correct suites and explained why `api` was included, unaided and within 60 seconds. [Round 2 results](docs/HYDROGEN-REHEARSAL.md#round-2-on-the-revised-report)
 
 ## Production release candidate
 
-The `0.1.0` tarball installs offline and its installed command reports its version and produces both reports from a committed change. The release tarball’s SHA-256 is `96d355c708b8103913ff9e5cda719cc662bf186d7d69d67af3b261e6c6ad0a71`. [Installable tarball](impact/release/changelens-0.1.0.tgz)
+The `0.1.0` tarball installs offline and its installed command reports its version and produces both reports from a committed change. The release tarball’s SHA-256 is `96d355c708b8103913ff9e5cda719cc662bf186d7d69d67af3b261e6c6ad0a71`. [Installable tarball](https://github.com/ParasRana1729/ChangeLens/releases/download/v0.1.0/changelens-0.1.0.tgz)
 
 All 25 automated tests and the package smoke check passed on Windows with Node.js 26.7.0 and on Arch Linux under WSL with Node.js 26.9.0. On Windows, 12 targeted CLI, report, and study tests and the package smoke check also passed on Node.js 22.23.5 and 24.23.0.
 
@@ -62,7 +62,7 @@ The new Git regression covers histories with multiple equally valid merge bases.
 
 Chromium verified that activating “Clear package focus” via Enter restores all explanations and returns keyboard focus to the `api` suite selector. The earlier pinned reports preserve the model study evidence. [Release-candidate study report](impact/usability-release-candidate/report.html)
 
-All nine GitHub Actions jobs passed the acceptance suite and package smoke test on commit `6450bbdae57cbe26f0da8e5d82f1e8200e7ac5f0`, covering Windows, macOS, and Linux across Node.js 22, 24, and 26. The PRD’s human usability study remains pending. [Hosted verification run](https://github.com/ParasRana1729/ChangeLens/actions/runs/46830526025)
+All nine GitHub Actions jobs passed the acceptance suite and package smoke test on commit `6450bbdae57cbe26f0da8e5d82f1e8200e7ac5f0`, covering Windows, macOS, and Linux across Node.js 22, 24, and 26. [Hosted verification run](https://github.com/ParasRana1729/ChangeLens/actions/runs/46830526025)
 
 The real-workspace pilot ran the recommended and full suites at three pinned heads of `b1ff/atlassian-dc-mcp`. Both runs passed at each head. ChangeLens selected one package for each of two package-local edits and all four packages for an edit to their shared dependency. A tooling change triggered full-suite fallback. [Workspace pilot](docs/WORKSPACE-PILOT.md)
 

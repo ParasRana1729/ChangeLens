@@ -1,0 +1,11 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "shared": "1.0.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/api.test.ts"
+  }
+}

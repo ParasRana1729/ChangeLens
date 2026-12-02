@@ -1,0 +1,11 @@
+{
+  "name": "ui",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "shared": "1.0.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test test/ui.test.ts"
+  }
+}

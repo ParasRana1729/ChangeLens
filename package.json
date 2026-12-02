@@ -1,0 +1,24 @@
+{
+  "name": "changelens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Recommend npm workspace test suites from a committed Git comparison.",
+  "type": "module",
+  "bin": {
+    "changelens": "./bin/changelens.mjs"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test test/acceptance.test.mjs test/cli-boundary.test.mjs test/usability.test.mjs test/report-usability.test.mjs",
+    "verify:package": "node scripts/verify-package.mjs",
+    "evaluate": "node test/evaluate.mjs",
+    "demo": "node scripts/demo.mjs",
+    "study": "node scripts/usability.mjs"
+  },
+  "files": [
+    "bin",
+    "src"
+  ]
+}

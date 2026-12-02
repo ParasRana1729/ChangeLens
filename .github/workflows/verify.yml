@@ -26,13 +26,14 @@ jobs:
           node-version: ${{ matrix.node }}
 
   verify-macos:
-    runs-on: macos-latest
+    # Use the Intel pool after hosted ARM jobs were cancelled before a runner was assigned.
+    runs-on: macos-26-intel
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Reuse one hosted ARM runner for all three versions to reduce demand on the macOS queue.
+      # Reuse one hosted runner for all three versions to reduce demand on the macOS queue.
       - name: Verify Node.js 22
         uses: ./.github/actions/verify-node
         with:
